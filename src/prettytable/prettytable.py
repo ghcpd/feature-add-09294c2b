@@ -2083,9 +2083,13 @@ class PrettyTable:
 
     def _format_value(self, field: str, value: Any) -> str:
         # Handle None values using the configured none_format for the field,
-        # falling back to an empty string when no none_format is configured.
+        # while preserving the default string representation when no override
+        # is configured.
         if value is None:
-            return self._none_format.get(field) or ""
+            none_format = self._none_format.get(field)
+            if field in self._none_format and none_format is not None:
+                return none_format
+            return str(value)
         if isinstance(value, int) and field in self._int_format:
             return (f"%{self._int_format[field]}d") % value
         elif isinstance(value, float) and field in self._float_format:
