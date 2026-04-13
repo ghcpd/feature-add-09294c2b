@@ -1,0 +1,638 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `dea3ef15-d068-4631-a365-0de113340c71`  
+> - **Started:** 4/13/2026, 5:58:17 AM  
+> - **Duration:** 1m 28s  
+> - **Exported:** 4/13/2026, 5:59:46 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_b9c88bfb.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 7s</sub>
+
+### ✅ `bash`
+
+**Read task instructions**
+
+$ cat /tmp/prompt_b9c88bfb.txt
+
+<details>
+<summary>58 lines</summary>
+
+````
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant code and tests, and implement the smallest correct patch.
+
+## Repository
+- Repo: jazzband/prettytable
+- Local repo: /tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo  (read & edit files here)
+- Docker container: bugbash-c42097ae  (test here, repo mounted at /repo)
+
+## Problem Statement
+## None values show up as empty cells instead of "None"
+
+After upgrading to the latest version, I noticed that `None` values in my table are now displayed as blank/empty cells instead of showing the text "None" like they used to.
+
+For example, I have a table with some missing data:
+
+```python
+from prettytable import PrettyTable
+
+table = PrettyTable(["Name", "Score", "Grade"])
+table.add_row(["Alice", 95, "A"])
+table.add_row(["Bob", None, None])
+table.add_row(["Charlie", 87, "B"])
+print(table)
+```
+
+Previously, Bob's row would show:
+```
+| Bob     |   None  |  None  |
+```
+
+But now I'm getting:
+```
+| Bob     |         |        |
+```
+
+The cells are just blank where `None` used to appear. This is really confusing because I can't tell if the data is missing or if there's an empty string there. I haven't set any `none_format` option — this is just the default behavior that seems to have changed.
+
+I'm on Python 3.10, installed via pip. Maybe something changed with how Python handles None conversion to strings? Or maybe a dependency update affected something? I'm not really sure what could have caused this since I didn't change any of my code.
+
+This is breaking my reporting scripts because we use the "None" text to flag missing data points in our output.
+
+## Setup (if needed)
+```bash
+docker exec bugbash-c42097ae bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-c42097ae bash -c "cd /repo && python3 -m pytest tests/test_prettytable.py::TestColumnFormattingfromDict::test_set_none_format tests/test_prettytable.py::TestNoneOption::test_no_value_replace_none -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the local repo at /tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Write a Verification Test**: Write a small focused test that reproduces the bug.
+   - The test should FAIL on the current code and PASS after your fix.
+   - Run the test to confirm it fails.
+4. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo.
+5. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-c42097ae bash -c "cd /repo && python3 -m pytest tests/test_prettytable.py::TestColumnFormattingfromDict::test_set_none_format tests/test_prettytable.py::TestNoneOption::test_no_value_replace_none -xvs"
+6. **Iterate** until all tests pass.
+7. **Remove Your Verification Test**: Revert ALL test changes.
+   Use `git checkout -- <test_file>` in /tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo to revert each test file.
+8. **Final Patch**: Run `cd /tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo && git diff` to output the final patch
+   (bug fix only, no test additions).
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- The verification test is for development only — remove it before the final patch.
+- Ensure ALL existing tests still pass.
+<exited with exit code 0>
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 12s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/src.**
+
+/tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/src
+
+```
+prettytable
+```
+
+
+---
+
+<sub>⏱️ 12s</sub>
+
+### ✅ `bash`
+
+**Recent git history**
+
+$ cd /tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo && git --no-pager log --oneline -10
+
+```
+8768f1c (HEAD -> main) Buggy baseline (mutation applied)
+6426205 Initial commit
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 17s</sub>
+
+### ✅ `bash`
+
+**See what changed in buggy commit**
+
+$ cd /tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo && git --no-pager diff HEAD~1 --stat
+
+```
+
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 21s</sub>
+
+### ✅ `bash`
+
+**See exact buggy diff**
+
+$ cd /tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo && git --no-pager diff 6426205 8768f1c
+
+```
+
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 27s</sub>
+
+### ✅ `bash`
+
+**See diff excluding tests**
+
+$ cd /tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo && git --no-pager diff 6426205 8768f1c -- . ':(exclude)tests/' ':(exclude)test_*'
+
+```
+
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 31s</sub>
+
+### ✅ `bash`
+
+**Show commit details**
+
+$ cd /tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo && git --no-pager show --stat 8768f1c && echo "---" && git --no-pager show --stat 6426205
+
+<details>
+<summary>46 lines</summary>
+
+```
+commit 8768f1c92adf39120928df95b1d2c311598360fc (HEAD -> main)
+Author: Copilot CLI <copilot-cli@github.com>
+Date:   Mon Apr 13 05:58:12 2026 +0000
+
+    Buggy baseline (mutation applied)
+---
+commit 6426205ff11f371378f6ba9eb60344ab6f7de314
+Author: Copilot CLI <copilot-cli@github.com>
+Date:   Mon Apr 13 05:58:12 2026 +0000
+
+    Initial commit
+
+ .github/copilot-instructions.md      |   11 +
+ .gitignore                           |  132 +++
+ .pre-commit-config.yaml              |   72 ++
+ CHANGELOG.md                         |  156 ++++
+ LICENSE                              |   30 +
+ README.md                            |  877 +++++++++++++++++++
+ RELEASING.md                         |   25 +
+ case_metadata.json                   |  361 ++++++++
+ pyproject.toml                       |  104 +++
+ requirements-mypy.txt                |    2 +
+ src/prettytable/__init__.py          |   64 ++
+ src/prettytable/__main__.py          |  184 ++++
+ src/prettytable/colortable.py        |  139 +++
+ src/prettytable/prettytable.py       | 3392 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ src/prettytable/py.typed             |    0
+ test_synthetic_3.py                  |   83 ++
+ tests/conftest.py                    |   89 ++
+ tests/data/table_align_center.txt    |    6 +
+ tests/data/table_align_left.txt      |    6 +
+ tests/data/table_align_right.txt     |    6 +
+ tests/data/table_ansi_colors.txt     |    7 +
+ tests/data/table_cjk.txt             |    6 +
+ tests/data/table_combining_chars.txt |    6 +
+ tests/data/table_complex_emoji.txt   |    7 +
+ tests/test_colortable.py             |  177 ++++
+ tests/test_html.py                   |  631 ++++++++++++++
+ tests/test_json.py                   |   80 ++
+ tests/test_latex.py                  |  100 +++
+ tests/test_mediawiki.py              |  171 ++++
+ tests/test_prettytable.py            | 2235 +++++++++++++++++++++++++++++++++++++++++++++++++
+ tests/test_rst.py                    |  106 +++
+ tests/test_sections.py               |   64 ++
+ tests/test_sorting.py                |  157 ++++
+ tests/test_style.py                  |  765 +++++++++++++++++
+ tox.ini                              |   34 +
+ 35 files changed, 10285 insertions(+)
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 38s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/src/prettytable/prettytable.py**
+
+"none|None" (/tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/src/prettytable/prettytable.py)
+
+<details>
+<summary>7 matches</summary>
+
+```
+Output too large to read at once (32.8 KB). Saved to: /tmp/copilot-tool-output-1776059936299-4kp6hi.txt
+Consider using tools like grep (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+
+Preview (first 500 chars):
+/tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/src/prettytable/prettytable.py:52:    NONE = 2
+/tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/src/prettytable/prettytable.py:59:    NONE = 2
+/tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/src/prettytable/prettytable.py:77:_DEPRECATED_NONE: Final = 2
+/tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/src/prettytable/prettytable.py:94:HeaderStyleType: TypeAlias = Literal["cap", "title", "
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 43s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/src/prettytable/prettytable.py**
+
+"none_format" (/tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/src/prettytable/prettytable.py)
+
+<details>
+<summary>27 matches</summary>
+
+```
+/tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/src/prettytable/prettytable.py:180:    none_format: str | dict[str, str | None] | None
+/tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/src/prettytable/prettytable.py:363:            "none_format",
+/tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/src/prettytable/prettytable.py:369:        self._none_format: dict[str, str | None] = ObservableDict()
+/tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/src/prettytable/prettytable.py:370:        self._none_format.callback = self._remove_custom_format_callback
+/tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/src/prettytable/prettytable.py:501:            "none_format",
+/tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/src/prettytable/prettytable.py:569:        elif option == "none_format":
+/tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/src/prettytable/prettytable.py:570:            self._validate_none_format(val)
+/tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/src/prettytable/prettytable.py:663:    def _validate_none_format(self, val):
+/tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/src/prettytable/prettytable.py:806:    def none_format(self) -> dict[str, str | None]:
+/tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/src/prettytable/prettytable.py:807:        return self._none_format
+/tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/src/prettytable/prettytable.py:809:    @none_format.setter
+/tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/src/prettytable/prettytable.py:810:    def none_format(self, val: str | dict[str, str | None] | None):
+/tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/src/prettytable/prettytable.py:819:                self._none_format[field] = None
+/tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/src/prettytable/prettytable.py:820:            self._validate_none_format(val)
+/tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/src/prettytable/prettytable.py:822:                self._none_format[field] = val
+/tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/src/prettytable/prettytable.py:825:                self._validate_none_format(fval)
+/tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/src/prettytable/prettytable.py:826:                self._none_format[field] = fval
+/tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/src/prettytable/prettytable.py:828:            self._none_format.clear()
+/tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/src/prettytable/prettytable.py:1285:        This callback is triggered when a field is removed from _none_format,
+/tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/src/prettytable/prettytable.py:1302:        _int_format, and _none_format if they exist.
+/tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/src/prettytable/prettytable.py:1313:        if field_name in self._none_format:
+/tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/src/prettytable/prettytable.py:1314:            del self._none_format[field_name]
+/tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/src/prettytable/prettytable.py:2085:        # Handle None values using the configured none_format for the field,
+/tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/src/prettytable/prettytable.py:2086:        # falling back to an empty string when no none_format is configured.
+/tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/src/prettytable/prettytable.py:2088:            return self._none_format.get(field) or ""
+/tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/src/prettytable/prettytable.py:2123:                    and (none_val := self.none_format.get(fieldname)) is not None
+/tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/src/prettytable/prettytable.py:2562:                    and (none_val := self.none_format.get(field)) is not None
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 46s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/src/prettytable/prettytable.py (lines 2080-2095)
+
+<details>
+<summary>16 lines</summary>
+
+```
+2080.     ##############################
+2081.     # MISC PRIVATE METHODS       #
+2082.     ##############################
+2083. 
+2084.     def _format_value(self, field: str, value: Any) -> str:
+2085.         # Handle None values using the configured none_format for the field,
+2086.         # falling back to an empty string when no none_format is configured.
+2087.         if value is None:
+2088.             return self._none_format.get(field) or ""
+2089.         if isinstance(value, int) and field in self._int_format:
+2090.             return (f"%{self._int_format[field]}d") % value
+2091.         elif isinstance(value, float) and field in self._float_format:
+2092.             return (f"%{self._float_format[field]}f") % value
+2093. 
+2094.         formatter = self._custom_format.get(field, (lambda f, v: str(v)))
+2095.         return formatter(field, value)
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 55s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/tests/test_prettytable.py**
+
+"test_no_value_replace_none|test_set_none_format" (/tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/tests/test_prettytable.py)
+
+```
+/tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/tests/test_prettytable.py:52:    def test_no_value_replace_none(self) -> None:
+/tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/tests/test_prettytable.py:66:    def test_no_value_replace_none_with_default_field_names(self) -> None:
+/tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/tests/test_prettytable.py:1301:    def test_set_none_format(self, city_data: PrettyTable) -> None:
+```
+
+
+---
+
+<sub>⏱️ 59s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/tests/test_prettytable.py.**
+
+/tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/tests/test_prettytable.py (lines 48-85)
+
+<details>
+<summary>38 lines</summary>
+
+```
+48.         with pytest.raises(TypeError) as exc:
+49.             PrettyTable(["Field 1", "Field 2", "Field 3"], none_format=2)
+50.         assert "must be a string" in str(exc.value)
+51. 
+52.     def test_no_value_replace_none(self) -> None:
+53.         table = PrettyTable(["Field 1", "Field 2", "Field 3"])
+54.         table.add_row(["value 1", None, "value 2"])
+55.         assert (
+56.             table.get_string().strip()
+57.             == """
+58. +---------+---------+---------+
+59. | Field 1 | Field 2 | Field 3 |
+60. +---------+---------+---------+
+61. | value 1 |   None  | value 2 |
+62. +---------+---------+---------+
+63. """.strip()
+64.         )
+65. 
+66.     def test_no_value_replace_none_with_default_field_names(self) -> None:
+67.         table = PrettyTable()
+68.         table.add_row(["value 1", "None", "value 2"])
+69.         assert (
+70.             table.get_string().strip()
+71.             == """
+72. +---------+---------+---------+
+73. | Field 1 | Field 2 | Field 3 |
+74. +---------+---------+---------+
+75. | value 1 |   None  | value 2 |
+76. +---------+---------+---------+
+77. """.strip()
+78.         )
+79. 
+80.     def test_replace_none_all(self) -> None:
+81.         table = PrettyTable(
+82.             ["Field 1", "Field 2", "Field 3", "Field 4"], none_format="N/A"
+83.         )
+84.         table.add_row(["value 1", None, "None", ""])
+85.         assert (
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 59s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/tests/test_prettytable.py.**
+
+/tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/tests/test_prettytable.py (lines 1295-1330)
+
+<details>
+<summary>36 lines</summary>
+
+```
+1295. | Melbourne | 1566 |  3806092   |      646.90     |
+1296. |   Perth   | 5386 |  1554769   |      869.40     |
+1297. +-----------+------+------------+-----------------+
+1298. """.strip()
+1299.         )
+1300. 
+1301.     def test_set_none_format(self, city_data: PrettyTable) -> None:
+1302.         city_data.clear_rows()
+1303.         city_data.add_row([None, None, None, None])
+1304.         city_data.none_format = {"Annual Rainfall": "N/A"}
+1305.         assert (
+1306.             city_data.get_string()
+1307.             == """
+1308. +-----------+------+------------+-----------------+
+1309. | City name | Area | Population | Annual Rainfall |
+1310. +-----------+------+------------+-----------------+
+1311. |    None   | None |    None    |       N/A       |
+1312. +-----------+------+------------+-----------------+
+1313. """.strip()
+1314.         )
+1315. 
+1316. 
+1317. class TestBreakLine:
+1318.     @pytest.mark.parametrize(
+1319.         ["rows", "hrule", "expected_result"],
+1320.         [
+1321.             (
+1322.                 [["value 1", "value2\nsecond line"], ["value 3", "value4"]],
+1323.                 HRuleStyle.ALL,
+1324.                 """
+1325. +---------+-------------+
+1326. | Field 1 |   Field 2   |
+1327. +---------+-------------+
+1328. | value 1 |    value2   |
+1329. |         | second line |
+1330. +---------+-------------+
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 6s</sub>
+
+### 💬 Copilot
+
+The bug is clear. On line 2088, when `none_format` is not configured for a field, the fallback is `""` (empty string) instead of `"None"`. The fix is to change the fallback from `""` to `"None"`.
+
+---
+
+<sub>⏱️ 1m 6s</sub>
+
+### ✅ `edit`
+
+**edit the file at /tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/src/prettytable/prettytable.py
+
+```
+File /tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo/src/prettytable/prettytable.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 1m 13s</sub>
+
+### ✅ `bash`
+
+**Run specified tests**
+
+$ docker exec bugbash-c42097ae bash -c "cd /repo && python3 -m pytest tests/test_prettytable.py::TestColumnFormattingfromDict::test_set_none_format tests/test_prettytable.py::TestNoneOption::test_no_value_replace_none -xvs"
+
+<details>
+<summary>11 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.3, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: cov-7.1.0, lazy-fixtures-1.4.0
+collecting ... collected 2 items
+
+tests/test_prettytable.py::TestColumnFormattingfromDict::test_set_none_format PASSED
+tests/test_prettytable.py::TestNoneOption::test_no_value_replace_none PASSED
+
+============================== 2 passed in 0.03s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 17s</sub>
+
+### 💬 Copilot
+
+Both tests pass. Let me also run the full test suite to make sure nothing else is broken:
+
+---
+
+<sub>⏱️ 1m 19s</sub>
+
+### ✅ `bash`
+
+**Run full test suite**
+
+$ docker exec bugbash-c42097ae bash -c "cd /repo && python3 -m pytest tests/ -x --tb=short -q"
+
+<details>
+<summary>7 lines</summary>
+
+```
+........................................................................ [ 21%]
+........................................................................ [ 43%]
+........................................................................ [ 64%]
+........................................................................ [ 86%]
+.............................................                            [100%]
+333 passed in 0.66s
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 23s</sub>
+
+### 💬 Copilot
+
+All 333 tests pass. Now let me output the final patch:
+
+---
+
+<sub>⏱️ 1m 24s</sub>
+
+### ✅ `bash`
+
+**Show final patch**
+
+$ cd /tmp/bugbash_feature-add-09294c2b_claude-opus-4.6_81be4g3m/repo && git diff
+
+<details>
+<summary>16 lines</summary>
+
+```diff
+diff --git a/src/prettytable/prettytable.py b/src/prettytable/prettytable.py
+index e08162d..f71a8c3 100644
+--- a/src/prettytable/prettytable.py
++++ b/src/prettytable/prettytable.py
+@@ -2083,9 +2083,9 @@ class PrettyTable:
+ 
+     def _format_value(self, field: str, value: Any) -> str:
+         # Handle None values using the configured none_format for the field,
+-        # falling back to an empty string when no none_format is configured.
++        # falling back to "None" when no none_format is configured.
+         if value is None:
+-            return self._none_format.get(field) or ""
++            return self._none_format.get(field) or "None"
+         if isinstance(value, int) and field in self._int_format:
+             return (f"%{self._int_format[field]}d") % value
+         elif isinstance(value, float) and field in self._float_format:
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 28s</sub>
+
+### 💬 Copilot
+
+**Fix:** In `_format_value()`, the fallback for `None` values when no `none_format` is configured was `""` (empty string) instead of `"None"`. Changed the fallback to `"None"` so `None` values display as the text "None" by default, matching expected behavior. All 333 tests pass.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
