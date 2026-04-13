@@ -1,0 +1,73 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant code and tests, and implement the smallest correct patch.
+
+## Repository
+- Repo: jazzband/prettytable
+- Local repo: /tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo  (read & edit files here)
+- Docker container: bugbash-95660862  (test here, repo mounted at /repo)
+
+## Problem Statement
+## None values show up as empty cells instead of "None"
+
+After upgrading to the latest version, I noticed that `None` values in my table are now displayed as blank/empty cells instead of showing the text "None" like they used to.
+
+For example, I have a table with some missing data:
+
+```python
+from prettytable import PrettyTable
+
+table = PrettyTable(["Name", "Score", "Grade"])
+table.add_row(["Alice", 95, "A"])
+table.add_row(["Bob", None, None])
+table.add_row(["Charlie", 87, "B"])
+print(table)
+```
+
+Previously, Bob's row would show:
+```
+| Bob     |   None  |  None  |
+```
+
+But now I'm getting:
+```
+| Bob     |         |        |
+```
+
+The cells are just blank where `None` used to appear. This is really confusing because I can't tell if the data is missing or if there's an empty string there. I haven't set any `none_format` option — this is just the default behavior that seems to have changed.
+
+I'm on Python 3.10, installed via pip. Maybe something changed with how Python handles None conversion to strings? Or maybe a dependency update affected something? I'm not really sure what could have caused this since I didn't change any of my code.
+
+This is breaking my reporting scripts because we use the "None" text to flag missing data points in our output.
+
+## Setup (if needed)
+```bash
+docker exec bugbash-95660862 bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-95660862 bash -c "cd /repo && python3 -m pytest tests/test_prettytable.py::TestColumnFormattingfromDict::test_set_none_format tests/test_prettytable.py::TestNoneOption::test_no_value_replace_none -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the local repo at /tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Write a Verification Test**: Write a small focused test that reproduces the bug.
+   - The test should FAIL on the current code and PASS after your fix.
+   - Run the test to confirm it fails.
+4. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo.
+5. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-95660862 bash -c "cd /repo && python3 -m pytest tests/test_prettytable.py::TestColumnFormattingfromDict::test_set_none_format tests/test_prettytable.py::TestNoneOption::test_no_value_replace_none -xvs"
+6. **Iterate** until all tests pass.
+7. **Remove Your Verification Test**: Revert ALL test changes.
+   Use `git checkout -- <test_file>` in /tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo to revert each test file.
+8. **Final Patch**: Run `cd /tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo && git diff` to output the final patch
+   (bug fix only, no test additions).
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- The verification test is for development only — remove it before the final patch.
+- Ensure ALL existing tests still pass.
