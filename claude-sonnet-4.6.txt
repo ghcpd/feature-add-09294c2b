@@ -1,0 +1,974 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `1ec35ddd-724d-412e-b020-2861b59fdfcf`  
+> - **Started:** 4/13/2026, 5:58:17 AM  
+> - **Duration:** 2m 30s  
+> - **Exported:** 4/13/2026, 6:00:48 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_dddd0148.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 5s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_dddd0148.txt.**
+
+/tmp/prompt_dddd0148.txt
+
+<details>
+<summary>74 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant code and tests, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: jazzband/prettytable
+7. - Local repo: /tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo  (read & edit files here)
+8. - Docker container: bugbash-95660862  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## None values show up as empty cells instead of "None"
+12. 
+13. After upgrading to the latest version, I noticed that `None` values in my table are now displayed as blank/empty cells instead of showing the text "None" like they used to.
+14. 
+15. For example, I have a table with some missing data:
+16. 
+17. ```python
+18. from prettytable import PrettyTable
+19. 
+20. table = PrettyTable(["Name", "Score", "Grade"])
+21. table.add_row(["Alice", 95, "A"])
+22. table.add_row(["Bob", None, None])
+23. table.add_row(["Charlie", 87, "B"])
+24. print(table)
+25. ```
+26. 
+27. Previously, Bob's row would show:
+28. ```
+29. | Bob     |   None  |  None  |
+30. ```
+31. 
+32. But now I'm getting:
+33. ```
+34. | Bob     |         |        |
+35. ```
+36. 
+37. The cells are just blank where `None` used to appear. This is really confusing because I can't tell if the data is missing or if there's an empty string there. I haven't set any `none_format` option — this is just the default behavior that seems to have changed.
+38. 
+39. I'm on Python 3.10, installed via pip. Maybe something changed with how Python handles None conversion to strings? Or maybe a dependency update affected something? I'm not really sure what could have caused this since I didn't change any of my code.
+40. 
+41. This is breaking my reporting scripts because we use the "None" text to flag missing data points in our output.
+42. 
+43. ## Setup (if needed)
+44. ```bash
+45. docker exec bugbash-95660862 bash -c "cd /repo && pip install -e ."
+46. ```
+47. 
+48. ## Testing
+49. Files are bind-mounted — edits in /tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo are immediately visible
+50. in the container. No sync step is needed.
+51. ```bash
+52. docker exec bugbash-95660862 bash -c "cd /repo && python3 -m pytest tests/test_prettytable.py::TestColumnFormattingfromDict::test_set_none_format tests/test_prettytable.py::TestNoneOption::test_no_value_replace_none -xvs"
+53. ```
+54. 
+55. ## Workflow
+56. 1. **Explore**: Read and explore the local repo at /tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo.
+57. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+58. 3. **Write a Verification Test**: Write a small focused test that reproduces the bug.
+59.    - The test should FAIL on the current code and PASS after your fix.
+60.    - Run the test to confirm it fails.
+61. 4. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo.
+62. 5. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+63.    docker exec bugbash-95660862 bash -c "cd /repo && python3 -m pytest tests/test_prettytable.py::TestColumnFormattingfromDict::test_set_none_format tests/test_prettytable.py::TestNoneOption::test_no_value_replace_none -xvs"
+64. 6. **Iterate** until all tests pass.
+65. 7. **Remove Your Verification Test**: Revert ALL test changes.
+66.    Use `git checkout -- <test_file>` in /tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo to revert each test file.
+67. 8. **Final Patch**: Run `cd /tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo && git diff` to output the final patch
+68.    (bug fix only, no test additions).
+69. 
+70. IMPORTANT:
+71. - Only modify files necessary to fix the bug.
+72. - The verification test is for development only — remove it before the final patch.
+73. - Ensure ALL existing tests still pass.
+74.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 10s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src.**
+
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src
+
+```
+prettytable
+```
+
+
+---
+
+<sub>⏱️ 11s</sub>
+
+### ✅ `bash`
+
+**Recent git history**
+
+$ cd /tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo && git --no-pager log --oneline -10
+
+```
+8768f1c (HEAD -> main) Buggy baseline (mutation applied)
+6426205 Initial commit
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 15s</sub>
+
+### ✅ `bash`
+
+**See what changed in the buggy commit**
+
+$ cd /tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo && git --no-pager diff HEAD~1
+
+```
+
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 21s</sub>
+
+### ✅ `bash`
+
+**Show buggy commit changes**
+
+$ cd /tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo && git --no-pager show HEAD --stat
+
+<details>
+<summary>5 lines</summary>
+
+```
+commit 8768f1c92adf39120928df95b1d2c311598360fc (HEAD -> main)
+Author: Copilot CLI <copilot-cli@github.com>
+Date:   Mon Apr 13 05:58:12 2026 +0000
+
+    Buggy baseline (mutation applied)
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 20s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable**
+
+"none_format\|None\|none" (/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable)
+
+```
+No matches found.
+```
+
+
+---
+
+<sub>⏱️ 24s</sub>
+
+### ✅ `glob`
+
+**/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable**
+
+"**/*.py" in /tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable
+
+```
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/__main__.py
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/__init__.py
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/colortable.py
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/_version.py
+```
+
+
+---
+
+<sub>⏱️ 28s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py**
+
+"none_format|none_char|None" in *.py (/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py)
+
+<details>
+<summary>50 matches</summary>
+
+```
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:HeaderStyleType: TypeAlias = Literal["cap", "title", "upper", "lower"] | None
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:        self.callback = None
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:        if self.callback is not None and old_value != value:
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:    title: str | None
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:    end: int | None
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:    fields: Sequence[str | None] | None
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:    sortby: str | None
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:    int_format: str | dict[str, str] | None
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:    float_format: str | dict[str, str] | None
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:        Callable[[str, Any], str] | dict[str, Callable[[str, Any], str]] | None
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:    min_table_width: int | None
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:    max_table_width: int | None
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:    left_padding_width: int | None
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:    right_padding_width: int | None
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:    header_horizontal_char: str | None
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:    min_width: int | dict[str, int] | None
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:    max_width: int | dict[str, int] | None
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:    none_format: str | dict[str, str | None] | None
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:    _min_table_width: int | None
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:    _max_table_width: int | None
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:    _fields: Sequence[str | None] | None
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:    _title: str | None
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:    _end: int | None
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:    _sortby: str | None
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:    _left_padding_width: int | None
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:    _right_padding_width: int | None
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:    _horizontal_align_char: str | None
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:    _header_horizontal_char: str | None
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:    _top_junction_char: str | None
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:    _bottom_junction_char: str | None
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:    _right_junction_char: str | None
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:    _left_junction_char: str | None
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:    _top_right_junction_char: str | None
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:    _top_left_junction_char: str | None
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:    _bottom_right_junction_char: str | None
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:    _bottom_left_junction_char: str | None
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:    _style: TableStyle | None
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:    def __init__(self, field_names: Sequence[str] | None = None, **kwargs) -> None:
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:            ("cap", "title", "upper", "lower" or None)
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:            (only used if left and right paddings are None)
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:        align - default align for each column (None, "l", "c" or "r")
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:        valign - default valign for each row (None, "t", "m" or "b")
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:        self._style = None
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:            "none_format",
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:        self._none_format: dict[str, str | None] = ObservableDict()
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:        self._none_format.callback = self._remove_custom_format_callback
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:        self._int_format: dict[str, str | None] = ObservableDict()
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:        self._float_format: dict[str, str | None] = ObservableDict()
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:        self._align: dict[str, str | None] = ObservableDict()
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:        self._valign: dict[str, str | None] = ObservableDict()
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 33s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py**
+
+"none_format|is None|str(value)" (/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py)
+
+<details>
+<summary>35 matches</summary>
+
+```
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:180:    none_format: str | dict[str, str | None] | None
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:363:            "none_format",
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:369:        self._none_format: dict[str, str | None] = ObservableDict()
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:370:        self._none_format.callback = self._remove_custom_format_callback
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:454:        if kwargs["padding_width"] is None:
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:501:            "none_format",
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:569:        elif option == "none_format":
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:570:            self._validate_none_format(val)
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:663:    def _validate_none_format(self, val):
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:757:            assert (val in self._field_names) or (val is None)
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:806:    def none_format(self) -> dict[str, str | None]:
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:807:        return self._none_format
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:809:    @none_format.setter
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:810:    def none_format(self, val: str | dict[str, str | None] | None):
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:819:                self._none_format[field] = None
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:820:            self._validate_none_format(val)
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:822:                self._none_format[field] = val
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:825:                self._validate_none_format(fval)
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:826:                self._none_format[field] = fval
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:828:            self._none_format.clear()
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:1285:        This callback is triggered when a field is removed from _none_format,
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:1302:        _int_format, and _none_format if they exist.
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:1313:        if field_name in self._none_format:
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:1314:            del self._none_format[field_name]
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:1340:        if val is None:
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:2018:            if func_name is None:
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:2085:        # Handle None values using the configured none_format for the field,
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:2086:        # falling back to an empty string when no none_format is configured.
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:2087:        if value is None:
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:2088:            return self._none_format.get(field) or ""
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:2123:                    and (none_val := self.none_format.get(fieldname)) is not None
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:2562:                    and (none_val := self.none_format.get(field)) is not None
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:3123:            if fields_option is None:
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:3137:            if fields_option is None:
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py:3373:    if (val := module_globals.get(f"_DEPRECATED_{name}")) is None:
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 39s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py (lines 2080-2100)
+
+<details>
+<summary>21 lines</summary>
+
+```
+2080.     ##############################
+2081.     # MISC PRIVATE METHODS       #
+2082.     ##############################
+2083. 
+2084.     def _format_value(self, field: str, value: Any) -> str:
+2085.         # Handle None values using the configured none_format for the field,
+2086.         # falling back to an empty string when no none_format is configured.
+2087.         if value is None:
+2088.             return self._none_format.get(field) or ""
+2089.         if isinstance(value, int) and field in self._int_format:
+2090.             return (f"%{self._int_format[field]}d") % value
+2091.         elif isinstance(value, float) and field in self._float_format:
+2092.             return (f"%{self._float_format[field]}f") % value
+2093. 
+2094.         formatter = self._custom_format.get(field, (lambda f, v: str(v)))
+2095.         return formatter(field, value)
+2096. 
+2097.     def _compute_table_width(self, options) -> int:
+2098.         if options["vrules"] == VRuleStyle.FRAME:
+2099.             table_width = 2
+2100.         elif options["vrules"] == VRuleStyle.ALL:
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 44s</sub>
+
+### 💬 Copilot
+
+Found the bug. The fallback should be `"None"` (the string representation), not `""`. The comment even says "falling back to an empty string" which is the buggy behavior.
+
+---
+
+<sub>⏱️ 44s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/tests/test_prettytable.py.**
+
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/tests/test_prettytable.py (lines 1-50)
+
+<details>
+<summary>50 lines</summary>
+
+```
+1. from __future__ import annotations
+2. 
+3. import datetime as dt
+4. import sqlite3
+5. from collections.abc import Generator
+6. from math import e, pi, sqrt
+7. from typing import Any
+8. 
+9. import pytest
+10. from pytest_lazy_fixtures import lf
+11. 
+12. import prettytable
+13. from prettytable import (
+14.     HRuleStyle,
+15.     PrettyTable,
+16.     RowType,
+17.     TableStyle,
+18.     VRuleStyle,
+19.     from_db_cursor,
+20. )
+21. 
+22. 
+23. def test_version() -> None:
+24.     assert isinstance(prettytable.__version__, str)
+25.     assert prettytable.__version__[0].isdigit()
+26.     assert prettytable.__version__.count(".") >= 2
+27.     assert prettytable.__version__[-1].isdigit()
+28. 
+29. 
+30. # Australian capital city data example table
+31. CITY_DATA_HEADER = ["City name", "Area", "Population", "Annual Rainfall"]
+32. CITY_DATA = [
+33.     ["Adelaide", 1295, 1158259, 600.5],
+34.     ["Brisbane", 5905, 1857594, 1146.4],
+35.     ["Darwin", 112, 120900, 1714.7],
+36.     ["Hobart", 1357, 205556, 619.5],
+37.     ["Sydney", 2058, 4336374, 1214.8],
+38.     ["Melbourne", 1566, 3806092, 646.9],
+39.     ["Perth", 5386, 1554769, 869.4],
+40. ]
+41. 
+42. 
+43. class TestNoneOption:
+44.     def test_none_char_valid_option(self) -> None:
+45.         PrettyTable(["Field 1", "Field 2", "Field 3"], none_format="")
+46. 
+47.     def test_none_char_invalid_option(self) -> None:
+48.         with pytest.raises(TypeError) as exc:
+49.             PrettyTable(["Field 1", "Field 2", "Field 3"], none_format=2)
+50.         assert "must be a string" in str(exc.value)
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 49s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/tests/test_prettytable.py**
+
+"test_no_value_replace_none|TestNoneOption|TestColumnFormattingfromDict" (/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/tests/test_prettytable.py)
+
+```
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/tests/test_prettytable.py:43:class TestNoneOption:
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/tests/test_prettytable.py:52:    def test_no_value_replace_none(self) -> None:
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/tests/test_prettytable.py:66:    def test_no_value_replace_none_with_default_field_names(self) -> None:
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/tests/test_prettytable.py:1050:class TestColumnFormattingfromDict:
+```
+
+
+---
+
+<sub>⏱️ 54s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/tests/test_prettytable.py.**
+
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/tests/test_prettytable.py (lines 52-100)
+
+<details>
+<summary>49 lines</summary>
+
+```
+52.     def test_no_value_replace_none(self) -> None:
+53.         table = PrettyTable(["Field 1", "Field 2", "Field 3"])
+54.         table.add_row(["value 1", None, "value 2"])
+55.         assert (
+56.             table.get_string().strip()
+57.             == """
+58. +---------+---------+---------+
+59. | Field 1 | Field 2 | Field 3 |
+60. +---------+---------+---------+
+61. | value 1 |   None  | value 2 |
+62. +---------+---------+---------+
+63. """.strip()
+64.         )
+65. 
+66.     def test_no_value_replace_none_with_default_field_names(self) -> None:
+67.         table = PrettyTable()
+68.         table.add_row(["value 1", "None", "value 2"])
+69.         assert (
+70.             table.get_string().strip()
+71.             == """
+72. +---------+---------+---------+
+73. | Field 1 | Field 2 | Field 3 |
+74. +---------+---------+---------+
+75. | value 1 |   None  | value 2 |
+76. +---------+---------+---------+
+77. """.strip()
+78.         )
+79. 
+80.     def test_replace_none_all(self) -> None:
+81.         table = PrettyTable(
+82.             ["Field 1", "Field 2", "Field 3", "Field 4"], none_format="N/A"
+83.         )
+84.         table.add_row(["value 1", None, "None", ""])
+85.         assert (
+86.             table.get_string().strip()
+87.             == """
+88. +---------+---------+---------+---------+
+89. | Field 1 | Field 2 | Field 3 | Field 4 |
+90. +---------+---------+---------+---------+
+91. | value 1 |   N/A   |   N/A   |         |
+92. +---------+---------+---------+---------+
+93. """.strip()
+94.         )
+95. 
+96.     def test_replace_none_by_col(self) -> None:
+97.         table = PrettyTable(["Field 1", "Field 2", "Field 3"])
+98.         table.none_format["Field 2"] = "N/A"
+99.         table.none_format["Field 3"] = ""
+100.         table.add_row(["value 1", None, None])
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 54s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/tests/test_prettytable.py.**
+
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/tests/test_prettytable.py (lines 1050-1120)
+
+<details>
+<summary>71 lines</summary>
+
+```
+1050. class TestColumnFormattingfromDict:
+1051.     def test_set_align_format(self, city_data: PrettyTable) -> None:
+1052.         city_data.align = {"Annual Rainfall": "r"}
+1053.         assert (
+1054.             city_data.get_string()
+1055.             == """
+1056. +-----------+------+------------+-----------------+
+1057. | City name | Area | Population | Annual Rainfall |
+1058. +-----------+------+------------+-----------------+
+1059. |  Adelaide | 1295 |  1158259   |           600.5 |
+1060. |  Brisbane | 5905 |  1857594   |          1146.4 |
+1061. |   Darwin  | 112  |   120900   |          1714.7 |
+1062. |   Hobart  | 1357 |   205556   |           619.5 |
+1063. |   Sydney  | 2058 |  4336374   |          1214.8 |
+1064. | Melbourne | 1566 |  3806092   |           646.9 |
+1065. |   Perth   | 5386 |  1554769   |           869.4 |
+1066. +-----------+------+------------+-----------------+
+1067. """.strip()
+1068.         )
+1069. 
+1070.     def test_set_valign_format(self, city_data: PrettyTable) -> None:
+1071.         table = PrettyTable(
+1072.             ["Field 1", "Field 2", "Field 3", "Field 4", "Field 5", "Field 6"],
+1073.         )
+1074.         table.valign = {"Field 1": "m"}
+1075.         table.max_width = {"Field 2": 20, "Field 4": 10, "Field 6": 10}
+1076.         table.add_row(
+1077.             [
+1078.                 "Lorem",
+1079.                 "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam ",
+1080.                 "ipsum",
+1081.                 "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam ",
+1082.                 "dolor",
+1083.                 "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam ",
+1084.             ]
+1085.         )
+1086. 
+1087.         assert (
+1088.             table.get_string()
+1089.             == """
+1090. +---------+----------------------+---------+------------+---------+------------+
+1091. | Field 1 |       Field 2        | Field 3 |  Field 4   | Field 5 |  Field 6   |
+1092. +---------+----------------------+---------+------------+---------+------------+
+1093. |         |  Lorem ipsum dolor   |  ipsum  |   Lorem    |  dolor  |   Lorem    |
+1094. |         | sit amet, consetetur |         |   ipsum    |         |   ipsum    |
+1095. |         |  sadipscing elitr,   |         | dolor sit  |         | dolor sit  |
+1096. |  Lorem  |       sed diam       |         |   amet,    |         |   amet,    |
+1097. |         |                      |         | consetetur |         | consetetur |
+1098. |         |                      |         | sadipscing |         | sadipscing |
+1099. |         |                      |         | elitr, sed |         | elitr, sed |
+1100. |         |                      |         |    diam    |         |    diam    |
+1101. +---------+----------------------+---------+------------+---------+------------+
+1102. """.strip()
+1103.         )
+1104. 
+1105.     def test_max_width(
+1106.         self,
+1107.     ) -> None:
+1108.         table = PrettyTable(
+1109.             ["Field 1", "Field 2", "Field 3", "Field 4", "Field 5", "Field 6"],
+1110.         )
+1111.         table.max_width = {"Field 2": 20, "Field 4": 10, "Field 6": 10}
+1112.         table.add_row(
+1113.             [
+1114.                 "Lorem",
+1115.                 "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam ",
+1116.                 "ipsum",
+1117.                 "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam ",
+1118.                 "dolor",
+1119.                 "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam ",
+1120.             ]
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 59s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/tests/test_prettytable.py**
+
+"test_set_none_format" (/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/tests/test_prettytable.py)
+
+```
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/tests/test_prettytable.py:1301:    def test_set_none_format(self, city_data: PrettyTable) -> None:
+```
+
+
+---
+
+<sub>⏱️ 1m 3s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/tests/test_prettytable.py.**
+
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/tests/test_prettytable.py (lines 1301-1360)
+
+<details>
+<summary>60 lines</summary>
+
+```
+1301.     def test_set_none_format(self, city_data: PrettyTable) -> None:
+1302.         city_data.clear_rows()
+1303.         city_data.add_row([None, None, None, None])
+1304.         city_data.none_format = {"Annual Rainfall": "N/A"}
+1305.         assert (
+1306.             city_data.get_string()
+1307.             == """
+1308. +-----------+------+------------+-----------------+
+1309. | City name | Area | Population | Annual Rainfall |
+1310. +-----------+------+------------+-----------------+
+1311. |    None   | None |    None    |       N/A       |
+1312. +-----------+------+------------+-----------------+
+1313. """.strip()
+1314.         )
+1315. 
+1316. 
+1317. class TestBreakLine:
+1318.     @pytest.mark.parametrize(
+1319.         ["rows", "hrule", "expected_result"],
+1320.         [
+1321.             (
+1322.                 [["value 1", "value2\nsecond line"], ["value 3", "value4"]],
+1323.                 HRuleStyle.ALL,
+1324.                 """
+1325. +---------+-------------+
+1326. | Field 1 |   Field 2   |
+1327. +---------+-------------+
+1328. | value 1 |    value2   |
+1329. |         | second line |
+1330. +---------+-------------+
+1331. | value 3 |    value4   |
+1332. +---------+-------------+
+1333. """,
+1334.             ),
+1335.             (
+1336.                 [
+1337.                     ["value 1", "value2\nsecond line"],
+1338.                     ["value 3\n\nother line", "value4\n\n\nvalue5"],
+1339.                 ],
+1340.                 HRuleStyle.ALL,
+1341.                 """
+1342. +------------+-------------+
+1343. |  Field 1   |   Field 2   |
+1344. +------------+-------------+
+1345. |  value 1   |    value2   |
+1346. |            | second line |
+1347. +------------+-------------+
+1348. |  value 3   |    value4   |
+1349. |            |             |
+1350. | other line |             |
+1351. |            |    value5   |
+1352. +------------+-------------+
+1353. """,
+1354.             ),
+1355.             (
+1356.                 [
+1357.                     ["value 1", "value2\nsecond line"],
+1358.                     ["value 3\n\nother line", "value4\n\n\nvalue5"],
+1359.                 ],
+1360.                 HRuleStyle.FRAME,
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 32s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py (lines 809-835)
+
+<details>
+<summary>27 lines</summary>
+
+```
+809.     @none_format.setter
+810.     def none_format(self, val: str | dict[str, str | None] | None):
+811.         """Representation of None values:
+812. 
+813.         Arguments:
+814. 
+815.         val - The alternative representation to be used for None values
+816.         """
+817.         if isinstance(val, str):
+818.             for field in self._field_names:
+819.                 self._none_format[field] = None
+820.             self._validate_none_format(val)
+821.             for field in self._field_names:
+822.                 self._none_format[field] = val
+823.         elif isinstance(val, dict) and val:
+824.             for field, fval in val.items():
+825.                 self._validate_none_format(fval)
+826.                 self._none_format[field] = fval
+827.         else:
+828.             self._none_format.clear()
+829. 
+830.     @property
+831.     def field_names(self) -> list[str]:
+832.         """List or tuple of field names
+833. 
+834.         When setting field_names, if there are already field names the new list
+835.         of field names must be the same length. Columns are renamed and row data
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 54s</sub>
+
+### 💬 Copilot
+
+Let me also check how the string "None" is replaced:
+
+---
+
+<sub>⏱️ 1m 54s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py (lines 2115-2135)
+
+<details>
+<summary>21 lines</summary>
+
+```
+2115.         else:
+2116.             widths = len(self.field_names) * [0]
+2117. 
+2118.         for row in rows:
+2119.             for index, value in enumerate(row):
+2120.                 fieldname = self.field_names[index]
+2121.                 if (
+2122.                     value == "None"
+2123.                     and (none_val := self.none_format.get(fieldname)) is not None
+2124.                 ):
+2125.                     value = none_val
+2126.                 if fieldname in self.max_width:
+2127.                     widths[index] = max(
+2128.                         widths[index],
+2129.                         min(_get_size(value)[0], self.max_width[fieldname]),
+2130.                     )
+2131.                 else:
+2132.                     widths[index] = max(widths[index], _get_size(value)[0])
+2133.                 if fieldname in self.min_width:
+2134.                     widths[index] = max(widths[index], self.min_width[fieldname])
+2135.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 0s</sub>
+
+### 💬 Copilot
+
+Now I have enough context. The fix is simple — change line 2088 to fall back to `str(value)` instead of `""`:
+
+---
+
+<sub>⏱️ 2m 0s</sub>
+
+### ✅ `edit`
+
+**edit the file at /tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py.**
+
+/tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py
+
+```
+File /tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo/src/prettytable/prettytable.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 2m 7s</sub>
+
+### 💬 Copilot
+
+Now run the specified tests:
+
+---
+
+<sub>⏱️ 2m 8s</sub>
+
+### ✅ `bash`
+
+**Run the specified tests**
+
+$ docker exec bugbash-95660862 bash -c "cd /repo && python3 -m pytest tests/test_prettytable.py::TestColumnFormattingfromDict::test_set_none_format tests/test_prettytable.py::TestNoneOption::test_no_value_replace_none -xvs"
+
+<details>
+<summary>11 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.3, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: cov-7.1.0, lazy-fixtures-1.4.0
+collecting ... collected 2 items
+
+tests/test_prettytable.py::TestColumnFormattingfromDict::test_set_none_format PASSED
+tests/test_prettytable.py::TestNoneOption::test_no_value_replace_none PASSED
+
+============================== 2 passed in 0.03s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 17s</sub>
+
+### 💬 Copilot
+
+Both tests pass. Let me also run the full test suite to ensure nothing is broken:
+
+---
+
+<sub>⏱️ 2m 18s</sub>
+
+### ✅ `bash`
+
+**Run full test suite**
+
+$ docker exec bugbash-95660862 bash -c "cd /repo && python3 -m pytest tests/ -q 2>&1 | tail -20"
+
+<details>
+<summary>7 lines</summary>
+
+```
+........................................................................ [ 21%]
+........................................................................ [ 43%]
+........................................................................ [ 64%]
+........................................................................ [ 86%]
+.............................................                            [100%]
+333 passed in 0.64s
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 23s</sub>
+
+### 💬 Copilot
+
+All 333 tests pass. Let me show the final patch:
+
+---
+
+<sub>⏱️ 2m 24s</sub>
+
+### ✅ `bash`
+
+**Show final patch**
+
+$ cd /tmp/bugbash_feature-add-09294c2b_claude-sonnet-4.6_dmksh92t/repo && git --no-pager diff
+
+<details>
+<summary>16 lines</summary>
+
+```diff
+diff --git a/src/prettytable/prettytable.py b/src/prettytable/prettytable.py
+index e08162d..8cd40a4 100644
+--- a/src/prettytable/prettytable.py
++++ b/src/prettytable/prettytable.py
+@@ -2083,9 +2083,9 @@ class PrettyTable:
+ 
+     def _format_value(self, field: str, value: Any) -> str:
+         # Handle None values using the configured none_format for the field,
+-        # falling back to an empty string when no none_format is configured.
++        # falling back to str(value) ("None") when no none_format is configured.
+         if value is None:
+-            return self._none_format.get(field) or ""
++            return self._none_format.get(field, str(value)) or ""
+         if isinstance(value, int) and field in self._int_format:
+             return (f"%{self._int_format[field]}d") % value
+         elif isinstance(value, float) and field in self._float_format:
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 2m 30s</sub>
+
+### 💬 Copilot
+
+**Root cause**: In `_format_value`, when a cell value is `None` and no `none_format` is configured for that field, `self._none_format.get(field)` returns `None`, and `None or ""` evaluates to `""` (empty string).
+
+**Fix**: Changed the fallback default from `""` to `str(value)` (`"None"`), so `self._none_format.get(field, str(value)) or ""` now correctly returns `"None"` when no format is configured, while still respecting any explicitly set `none_format`.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
